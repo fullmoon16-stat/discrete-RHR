@@ -8,7 +8,7 @@ Download and extract the repository. In RStudio, set the working directory to th
 
 | Manuscript | Analysis | R script |
 | --- | --- | --- |
-| Table 2 | BGD correlations | [04_bgd_correlation.R](scripts/04_bgd_correlation.R) |
+| Section 4, Table 2 | BGD correlations | [04_bgd_correlation.R](scripts/04_bgd_correlation.R) |
 | Section 5, Tables 3–6 | BPD and BNBD simulations | [05_nonzi_simulation.R](scripts/05_nonzi_simulation.R) |
 | Section 6.1, Table 8 | Couple age model fits and standard errors | [06_1_couple_age_table_08.R](scripts/06_1_couple_age_table_08.R) |
 
