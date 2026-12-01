@@ -4,7 +4,7 @@ Code and data for “A New Flexible Class of Discrete Bivariate Distributions wi
 
 ## Running the analyses in R
 
-Download and extract the repository. In RStudio, set the working directory to the folder containing this README and `scripts/` (Session → Set Working Directory → Choose Directory). Each analysis below can be run independently in a fresh R session. To reproduce Table 8, go directly to the couple age analysis.
+Download and extract the repository. In RStudio, set the working directory to the folder containing this README and `scripts/` (Session → Set Working Directory → Choose Directory). Each analysis below can be run independently in a fresh R session. 
 
 | Manuscript | Analysis | R script |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ nonzi_run_all("BPD")    # Tables 3 and 4
 nonzi_run_all("BNBD")   # Tables 5 and 6
 ```
 
-The manuscript settings use 1,000 replications per scenario and sample size. The two calls write four table CSVs to `results/reproduced/` and compare Mean, signed rBias and rRMSE with the [manuscript values](results/reported/) at four decimal places. Completed scenario and sample-size combinations are saved in `results/reproduced/nonzi_runs/` and reused if the same call is repeated.
+The manuscript settings use 1,000 replications per scenario and sample size. The two calls write four table CSVs to `results/reproduced/` and compare Mean, signed rBias and rRMSE with the [manuscript values](results/reported/) in `results/reported/` at four decimal places. Completed scenario and sample-size combinations are saved in `results/reproduced/nonzi_runs/` and reused if the same call is repeated.
 
 ### Table 8 · Couple age analysis
 
