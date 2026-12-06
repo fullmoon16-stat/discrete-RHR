@@ -16,7 +16,7 @@ R code and data for “A New Flexible Class of Discrete Bivariate Distributions 
 
 ## Running the analyses
 
-Download and extract the repository. In RStudio, choose **Session → Set Working Directory → Choose Directory** and select the folder containing `README.md`.
+Download and extract the repository. In RStudio, choose **Session → Set Working Directory → Choose Directory** and select the folder containing both `README.md` and `scripts/`.
 
 ## Section 4. Specific families of distributions
 
@@ -68,8 +68,8 @@ The files in `results/reproduced/age_table_08/` trace the initial fits through t
 | File | Contents |
 | --- | --- |
 | `initial_fits.csv` | Initial fits for 12 order-based models and 6 benchmark models. |
-| `limit_comparisons.csv` | The BNBD fits approach the corresponding BPD fits and are omitted from Table 8. BBD 2 and FCNB are compared with their Poisson–binomial and Poisson–negative binomial limits, respectively. |
-| `candidate_fits.csv` | All 20 fits and their inclusion in Table 8, which reports the two limiting models. |
+| `limit_comparisons.csv` | Pairwise comparisons by log-likelihood and BIC. BNBD 1–3 are compared with BPD 1–3, respectively. The Poisson–binomial limit of BBD 2 is compared with both BBD 2 and BPD 2. The FCNB fit is compared with its Poisson–negative binomial limit. |
+| `candidate_fits.csv` | Estimates and fit statistics for all 20 fits (18 initial fits and two limiting fits). The `in_table_08` column identifies the 15 reported in Table 8. |
 | `table_08_couple_age.csv` | Estimates, standard errors, log-likelihoods, AICs and BICs for the 15 reported models. |
 | `se_diagnostics.csv` | Diagnostics for the standard-error calculations. |
 | `table_08_comparison.csv` | Comparison with the [values reported in Table 8](results/reported/table_08_couple_age.csv). |
