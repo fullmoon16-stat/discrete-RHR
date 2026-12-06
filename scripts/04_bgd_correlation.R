@@ -80,5 +80,5 @@ stopifnot(all(is.finite(rho)), all(rho >= bounds["lower"] - 1e-10),
           all(rho <= bounds["upper"] + 1e-10),
           abs(bgd_correlation(p, 1, 1)) < 1e-10)
 
-dir.create("results", showWarnings = FALSE)
-write.csv(table, file = "results/table_02_bgd_correlation.csv", row.names = FALSE)
+dir.create("results/reproduced", recursive = TRUE, showWarnings = FALSE)
+write.csv(table, file = "results/reproduced/table_02_bgd_correlation.csv", row.names = FALSE)

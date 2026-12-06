@@ -857,36 +857,31 @@ bbd4_run_final <- function(df, linear_fit, fixed_fits=NULL,
   available <- c("uk_linear_rate","uk_affine_rate","uk_power_rate","uk_scaled_power_rate")
   if(!all(forms %in% available) || anyDuplicated(forms)) stop("Invalid forms")
   dir.create(out_dir,showWarnings=FALSE,recursive=TRUE)
-  manifest <- file.path(out_dir,"data_and_settings.rds")
+  fit_file <- file.path(out_dir, "age_alpha_fits.rds")
+  partial_file <- file.path(out_dir, "age_alpha_fits.partial.rds")
   # The final search uses the moment-based pairs and the preliminary linear fit.
   # The constant BBD 1 size pair was already used to initialize that preliminary fit.
   start_sizes <- rbind(bbd4_initial_sizes(df, max_n), as.integer(linear_fit$nsize))
-  info <- list(version="table_09_alpha", start_sizes=start_sizes,X=unname(df$X),Y=unname(df$Y),
+  info <- list(version="table_09_alpha", fixed_fits=fixed_fits, linear_fit=linear_fit$par, start_sizes=start_sizes,X=unname(df$X),Y=unname(df$Y),
                reference_n=reference_n,max_n=max_n,forms=forms,
                n_starts=n_starts,maxit=maxit,n_passes=n_passes,top=top)
-  if(file.exists(manifest)) {
-    if(!resume || !identical(readRDS(manifest),info))
-      stop("Existing output belongs to different data/settings. Change out_dir.")
-  } else bbd4_save_checkpoint(info,manifest)
-  results <- setNames(vector("list",length(forms)),forms)
-  for(form in forms) {
-    path <- file.path(out_dir,paste0("final_",form,".rds"))
-    if (resume && file.exists(path)) {
-      res <- readRDS(path)
-      if (verbose) cat("Loaded checkpoint: ",form,"\n",sep="")
-    } else {
-      ini <- if(!is.null(fixed_fits) && form %in% names(fixed_fits))
-        fixed_fits[[form]] else NULL
-      res <- bbd4_final_by_form(df,form,linear_fit,initial_fixed=ini,start_sizes=start_sizes,
-        reference_n=reference_n,max_n=max_n,n_starts=n_starts,maxit=maxit,n_passes=n_passes,top=top,
-        checkpoint_file=file.path(out_dir,paste0("progress_",form,".rds")),
-        verbose=verbose)
-      bbd4_save_checkpoint(res,path)
+  results <- setNames(vector("list", length(forms)), forms)
+  if (resume) {
+    previous <- if (file.exists(partial_file)) partial_file else fit_file
+    if (file.exists(previous)) {
+      cached <- readRDS(previous)
+      if (identical(attr(cached, "settings"), info)) results <- cached
     }
-    results[[form]] <- res
-    if(nrow(res$profile)) write.csv(res$profile,
-       file.path(out_dir,paste0("integer_profile_",form,".csv")),row.names=FALSE)
-    write.csv(res$seeds,file.path(out_dir,paste0("starts_",form,".csv")),row.names=FALSE)
+  }
+  attr(results, "settings") <- info
+  for (form in forms) {
+    if (!is.null(results[[form]])) next
+    ini <- if (!is.null(fixed_fits)) fixed_fits[[form]] else NULL
+    results[[form]] <- bbd4_final_by_form(
+      df, form, linear_fit, initial_fixed = ini, start_sizes = start_sizes,
+      reference_n = reference_n, max_n = max_n, n_starts = n_starts,
+      maxit = maxit, n_passes = n_passes, top = top, verbose = verbose)
+    bbd4_save_checkpoint(results, partial_file)
   }
   if (all(c("uk_linear_rate","uk_affine_rate") %in% forms)) {
     ll_lin <- results[["uk_linear_rate"]]$best$logLik
@@ -916,15 +911,14 @@ bbd4_run_final <- function(df, linear_fit, fixed_fits=NULL,
     data.frame(model=unname(form_labels[form]),alpha_form=form,
        parameter=nm,estimate=unname(f$par),stringsAsFactors=FALSE)
   }))
-  write.csv(tab,file.path(out_dir,"model_comparison.csv"),row.names=FALSE)
-  write.csv(pars,file.path(out_dir,"parameter_estimates.csv"),row.names=FALSE)
-  bbd4_save_checkpoint(results,file.path(out_dir,"age_alpha_fits.rds"))
+  bbd4_save_checkpoint(results, fit_file)
+  if (file.exists(partial_file)) unlink(partial_file)
   cat("\n===== FULL INTEGER-OPTIMIZED COMPARISON =====\n")
   print(tab[order(tab$BIC),],row.names=FALSE,digits=12)
   cat("\n===== PARAMETER ESTIMATES =====\n")
   print(pars,row.names=FALSE,digits=12)
   if(any(tab$conv!=0 | tab$at_cap | !tab$search_ok | !tab$integer_stable))
-    warning("Some fits or profiles need review. See CSV status and start files.")
+    warning("Some fits or profiles need review. Inspect the corresponding form in age_alpha_fits.rds.")
   invisible(list(summary=tab,parameters=pars,fits=results))
 }
 

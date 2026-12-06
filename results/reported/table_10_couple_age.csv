@@ -1,0 +1,5 @@
+model,sum_squared,mean_absolute,max_absolute
+BBD 1,4202.92,7.44,20.32
+BBD 1 with form (a),767.71,3.11,12.70
+BBD 3,811.83,3.31,10.17
+FCB,1545.31,4.27,15.24
