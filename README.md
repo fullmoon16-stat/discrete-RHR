@@ -2,6 +2,16 @@
 
 Code and data for “A New Flexible Class of Discrete Bivariate Distributions with Applications to the Analysis of Different Types of Zero-inflated Bivariate Counts Data”.
 
+## Repository structure
+
+- `scripts/` — R scripts for running the analyses.
+- `R/couple_age/` — R functions used in the couple age analyses.
+- `data/` — Couple age data.
+- `results/reported/` — Reference values from the manuscript tables.
+- `results/age_saved_fits/` — Saved model fits and comparisons for the couple age analyses.
+
+By default, the scripts write new results to `results/reproduced/`, except for Table 2, which is saved as `results/table_02_bgd_correlation.csv`. For Tables 8 and 9, running with `use_saved = TRUE` writes results to `results/from_saved/`.
+
 ## Running the analyses in R
 
 Download and extract the repository. In RStudio, set the working directory to the folder containing this README and `scripts/` (Session → Set Working Directory → Choose Directory). Each analysis below can be run independently in a fresh R session. 
