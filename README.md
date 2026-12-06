@@ -46,11 +46,9 @@ run_age_table_08()
 | --- | --- | --- |
 | 1 | The 18 initial candidates (12 order and 6 benchmark models), their estimates, convergence codes, log-likelihoods, AICs and BICs | `initial_fits.csv` |
 | 2 | BNBD 1–3 against BPD 1–3, the BBD 2 Poisson–binomial limit, and the FCNB Poisson–NB limit | `limit_comparisons.csv` |
-| 3 | All 20 fits and their inclusion in Table 8, followed by the estimates and standard errors for the 15 reported models | `candidate_fits.csv`, `table_08_couple_age.csv` |
+| 3 | All 20 fits and their inclusion in Table 8, followed by the estimates and standard errors for the 15 reported models | `candidate_fits.csv`, `table_08_couple_age.csv`, `se_diagnostics.csv` |
 
-Table 8 reports BBD 2<sup>*</sup> as the Poisson–binomial limit and FCNB<sup>†</sup> as the Poisson–negative binomial limit. The output files identify both limits by name. For BBD 2, the binomial size in the second component is estimated over integers. The four continuous-parameter SEs are computed from the observed information with this size held fixed. The three BNBD fits are compared with the corresponding BPD fits in `limit_comparisons.csv`.
-
-The script writes `se_diagnostics.csv` and compares estimates, SEs, log-likelihoods, AICs and BICs with the [submitted Table 8 values](results/reported/table_08_couple_age.csv) at their printed precision in `table_08_comparison.csv`.
+`table_08_comparison.csv` compares the reproduced results with the [values reported in Table 8](results/reported/table_08_couple_age.csv) at the precision shown in the manuscript.
 
 #### Recreate Table 8 from the saved fits
 
