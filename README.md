@@ -67,7 +67,7 @@ The files in `results/reproduced/age_table_08/` trace the initial fits through t
 
 | File | Contents |
 | --- | --- |
-| `initial_fits.csv` | Initial fits for 12 order-based models and six benchmark models. |
+| `initial_fits.csv` | Initial fits for 12 order-based models and 6 benchmark models. |
 | `limit_comparisons.csv` | The BNBD fits approach the corresponding BPD fits and are omitted from Table 8. BBD 2 and FCNB are compared with their Poisson–binomial and Poisson–negative binomial limits, respectively. |
 | `candidate_fits.csv` | All 20 fits and their inclusion in Table 8, which reports the two limiting models. |
 | `table_08_couple_age.csv` | Estimates, standard errors, log-likelihoods, AICs and BICs for the 15 reported models. |
